@@ -34,7 +34,7 @@ export async function POST(request: Request) {
           height: 512,
           steps: 25,
           cfg_scale: 7,
-          denoising_strength: 0.72,
+          denoising_strength: 0.62,
           n: 1
         },
         nsfw: false,
