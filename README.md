@@ -1,18 +1,13 @@
 # My Cursor Studio
 
-Next.js application for creating a Windows cursor set from a character reference image.
+A browser-based Windows cursor set maker. Background removal and cursor composition run locally in the user's browser; no paid image-generation API key is required.
 
-## Local development
+## Run
 
-1. Use Node.js 20.9 or newer.
-2. Run `npm install`.
-3. Set `OPENAI_API_KEY` in `.env.local` (server-side only).
-4. Run `npm run dev` and open `http://localhost:3000`.
+- Node.js 20.9+
+- `npm install`
+- `npm run dev`
 
-## Deploying to Vercel
+The first background-removal run downloads model/WASM assets (approximately 40 MB for the quantized model) from IMG.LY. Images are processed in the browser. This project uses `@imgly/background-removal` under its AGPL-3.0 license; review license obligations before commercial distribution.
 
-Import this repository as a Next.js project and add `OPENAI_API_KEY` in Project Settings → Environment Variables. The key must never be placed in browser code or committed to Git. Image generation uses the OpenAI Image API and may incur API charges. Add rate limiting and usage controls before opening the site publicly.
-
-## Notes
-
-The app creates 17 cursor-role images and exports CUR/ANI files and a ZIP. ANI motion currently uses gentle full-artwork transforms; it does not independently animate character limbs. Review exports in Windows before broad release.
+The 17 cursor roles are composed from the extracted character image with browser canvas. The pixel-art effect is a simple pixelated render, not generative AI character redraw. Animated cursors use a subtle whole-image pulse, not independently animated limbs.

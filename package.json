@@ -10,9 +10,10 @@
   "dependencies": {
     "jszip": "^3.10.1",
     "next": "^15.5.9",
-    "openai": "^6.16.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "@imgly/background-removal": "^1.7.0",
+    "onnxruntime-web": "1.21.0-dev.20250206-d981b153d3"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
